@@ -134,8 +134,11 @@ android {
                 keyPassword MYAPP_UPLOAD_KEY_PASSWORD
             } else {
                 def keystorePropertiesFile = rootProject.file("keystore.properties")
+                if (keystorePropertiesFile.exists()) {
                 def keystoreProperties = new Properties()
-                keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+                keystorePropertiesFile.withInputStream { stream ->
+                keystoreProperties.load(stream)
+            }
 
                 storeFile file(keystoreProperties['storeFile'])
                 storePassword keystoreProperties['storePassword']
